@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Para Gisel 💖</title>
+<link rel="cartitaheet" href="cartita.css">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@0,500;1,600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin:0; padding:0; }
+  html, body { width:100%; height:100%; overflow:hidden; font-family: 'Playfair Display', serif; }
+
+  .scene{
+    position: relative;
+    width:100%;
+    height:100%;
+    background: linear-gradient(
+      #ffb347 0%,
+      #ffcc80 35%,
+      #f6d365 60%,
+      #fda085 85%
+    );
+  }
+
+  /* Sol mejorado */
+  .sun{
+    position:absolute;
+    top:10%;
+    left:50%;
+    transform: translateX(-50%);
+    width:170px; height:170px;
+    border-radius:50%;
+    background: radial-gradient(circle at 35% 35%, 
+      #fffbe6 0%, 
+      #ffe082 30%, 
+      #ffb300 55%, 
+      rgba(255,152,0,0.9) 70%, 
+      rgba(255,152,0,0.4) 85%, 
+      rgba(255,152,0,0.0) 100%);
+    filter: blur(0.2px);
+    box-shadow:
+      0 0 60px rgba(255,183,77,0.9),
+      0 0 120px rgba(255,152,0,0.6),
+      0 0 200px rgba(255,152,0,0.35);
+    animation: sunPulse 6s ease-in-out infinite;
+  }
+
+  @keyframes sunPulse{
+    0%, 100% {
+      box-shadow:
+        0 0 60px rgba(255,183,77,0.9),
+        0 0 120px rgba(255,152,0,0.6),
+        0 0 200px rgba(255,152,0,0.35);
+    }
+    50% {
+      box-shadow:
+        0 0 80px rgba(255,213,79,1),
+        0 0 150px rgba(255,152,0,0.75),
+        0 0 240px rgba(255,152,0,0.45);
+    }
+  }
+
+  /* Nombre */
+  .name{
+    position:absolute;
+    top:20px; width:100%;
+    text-align:center;
+    font-family: 'Great Vibes', cursive;
+    font-size: 40px;
+    color: #fff;
+    text-shadow: 0 2px 10px rgba(0,0,0,.4);
+    z-index: 5;
+    padding: 0 10px;
+  }
+
+  /* Corazones en el cielo */
+  .sky-heart{
+    position:absolute;
+    top:5%;
+    width:24px; height:24px;
+    background: rgba(255, 105, 180, 0.35);
+    transform: rotate(45deg);
+    border-radius: 4px;
+    animation: float 10s infinite ease-in-out;
+  }
+  .sky-heart::before, .sky-heart::after{
+    content:'';
+    position:absolute;
+    width:24px; height:24px;
+    background: rgba(255, 105, 180, 0.35);
+    border-radius:50%;
+  }
+  .sky-heart::before{ left:-12px; }
+  .sky-heart::after{ top:-12px; }
+
+  @keyframes float{
+    0%,100%{ transform: translateY(0) rotate(45deg); opacity:.5; }
+    50%{ transform: translateY(-20px) rotate(45deg); opacity:.8; }
+  }
+
+  /* Flores en el pasto */
+  .grass{
+    position:absolute; 
+    bottom:0; 
+    width:100%; 
+    height:30%;
+    background: linear-gradient(#66bb6a, #2e7d32);
+    box-shadow: 0 -20px 40px rgba(0,0,0,0.15) inset;
+  }
+  .flower{
+    position:absolute; bottom:20px;
+    width:10px; height:10px; border-radius:50%;
+    background: #ffd1dc;
+    animation: sway 4s ease-in-out infinite;
+  }
+  @keyframes sway{
+    0%,100%{ transform: translateX(0); }
+    50%{ transform: translateX(6px); }
+  }
+
+  /* Pétalos */
+  .petal{
+    position:absolute;
+    top:-20px;
+    width:12px; height:12px;
+    background: pink;
+    border-radius: 60% 40% 60% 40%;
+    opacity:.8;
+    animation: fall linear forwards;
+  }
+  @keyframes fall{
+    to { transform: translateY(110vh) rotate(360deg); opacity:0; }
+  }
+
+  /* Luciérnagas */
+  .firefly{
+    position:absolute;
+    width:6px; height:6px;
+    background: #ffd54f;
+    border-radius:50%;
+    box-shadow: 0 0 10px rgba(255,213,79,.9);
+    animation: glow 3s infinite ease-in-out;
+  }
+  @keyframes glow{
+    0%,100%{ opacity:.4; }
+    50%{ opacity:1; }
+  }
+
+  /* Frases */
+  .phrase{
+    position:absolute;
+    font-family: 'Dancing Script', cursive;
+    font-size: 26px;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0,0,0,.6);
+    opacity:0;
+    animation: show 5s ease-in-out forwards;
+    pointer-events:none;
+    z-index: 6;
+  }
+  @keyframes show{
+    0%{ opacity:0; transform: translateY(10px) scale(.95); }
+    15%{ opacity:1; }
+    85%{ opacity:1; }
+    100%{ opacity:0; transform: translateY(-10px) scale(1); }
+  }
+
+  /* Botón */
+  .btn{
+    position:absolute;
+    bottom:90px; left:50%;
+    transform: translateX(-50%);
+    padding: 14px 26px;
+    border:none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    color:#6a1b9a;
+    font-family: 'Dancing Script', cursive;
+    font-size: 26px;
+    cursor:pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,.25);
+    z-index: 7;
+  }
+
+  /* Pergamino */
+  .overlay{
+    position:fixed; inset:0;
+    background: rgba(0,0,0,.6);
+    display:none;
+    align-items:center; justify-content:center;
+    z-index: 10;
+  }
+  .scroll{
+    width:85%;
+    max-height:80%;
+    background: #f3e5ab;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.5);
+    font-family: 'Playfair Display', serif;
+    overflow:auto;
+    animation: pop .6s ease-out;
+  }
+  @keyframes pop{
+    from{ transform: scale(.8); opacity:0; }
+    to{ transform: scale(1); opacity:1; }
+  }
+</style>
+</head>
+<body>
+<div class="scene" id="scene">
+  <div class="sun"></div>
+  <div class="name">Gisel Belén Rodríguez Trujillo</div>
+
+  <div class="sky-heart" style="left:15%; animation-delay:0s"></div>
+  <div class="sky-heart" style="left:45%; animation-delay:2s"></div>
+  <div class="sky-heart" style="left:75%; animation-delay:4s"></div>
+
+  <div class="grass" id="grass"></div>
+  <button class="btn" id="openScroll">Toca aquí</button>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="scroll">
+    <p>
+      Mi corazón de melón, primero, antes que nada, quiero decirte que te amo demasiado, más de lo que te puedes imaginar. 
+      <br><br>
+      Te has convertido en una parte fundamental para mi corazón; eres ese rayito de luz que siempre alegra mis días.
+      <br><br>
+      Sé que tuvimos diferencias, problemas y también pasamos por confusiones, pero de algo estoy seguro: tú y yo estamos hechos el uno para el otro. Las coincidencias no existen y por algo pasan las cosas.
+      <br><br>
+      A lo que quiero llegar es que estoy más que contento por aún poder tenerte a mi lado; no sabes lo feliz que me hace eso y solo te quiero pedir que nos esforcemos el doble que las veces pasadas y te quedes a mi lado para todo lo que nos queda de vida.
+      <br><br>
+      Es algo que siempre pido día y noche, porque <em>I can’t help falling in love with you</em>.
+      <br><br>
+      No sé qué nos depare el futuro, pero quiero descubrirlo contigo, de la mano.
+    </p>
+  </div>
+</div>
+
+<script>
+  const scene = document.getElementById('scene');
+  const grass = document.getElementById('grass');
+  const overlay = document.getElementById('overlay');
+  const openScroll = document.getElementById('openScroll');
+
+  const phrases = [
+    "Tu sonrisa me encanta",
+    "Eres mi lugar seguro",
+    "Cada día a tu lado es hermoso",
+    "Eres lo mejor que me ha pasado",
+    "Mi niña bonita",
+    "Te amo",
+    "Tus ojos me fascinan"
+  ];
+
+  function createPetal(extra=false){
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.left = Math.random()*100 + 'vw';
+    const dur = extra ? 3 + Math.random()*3 : 6 + Math.random()*6;
+    p.style.animationDuration = dur + 's';
+    scene.appendChild(p);
+    setTimeout(()=>p.remove(), dur*1000);
+  }
+
+  function createFirefly(x, y){
+    const f = document.createElement('div');
+    f.className = 'firefly';
+    f.style.left = (x + (Math.random()*40-20)) + 'px';
+    f.style.top = (y + (Math.random()*40-20)) + 'px';
+    scene.appendChild(f);
+    setTimeout(()=>f.remove(), 3000);
+  }
+
+  function createFlower(){
+    const fl = document.createElement('div');
+    fl.className = 'flower';
+    fl.style.left = Math.random()*100 + 'vw';
+    fl.style.background = Math.random()>.5 ? '#ffd1dc' : '#fff';
+    grass.appendChild(fl);
+  }
+
+  function showPhrase(){
+    const ph = document.createElement('div');
+    ph.className = 'phrase';
+    ph.innerText = phrases[Math.floor(Math.random()*phrases.length)];
+    ph.style.left = (10 + Math.random()*70) + 'vw';
+    ph.style.top = (20 + Math.random()*50) + 'vh';
+    ph.style.transform = `rotate(${(Math.random()*12-6)}deg)`;
+    scene.appendChild(ph);
+    setTimeout(()=>ph.remove(), 5000);
+  }
+
+  for(let i=0;i<18;i++) createFlower();
+  setInterval(()=>createPetal(false), 700);
+  setInterval(showPhrase, 3500);
+
+  scene.addEventListener('click', (e)=>{
+    for(let i=0;i<12;i++) createPetal(true);
+    for(let i=0;i<5;i++) createFirefly(e.clientX, e.clientY);
+  });
+
+  openScroll.addEventListener('click', (e)=>{
+    e.stopPropagation();
+    overlay.style.display = 'flex';
+    for(let i=0;i<20;i++) createPetal(true);
+  });
+
+  overlay.addEventListener('click', ()=>{
+    overlay.style.display = 'none';
+  });
+</script>
+</body>
+</html>
